@@ -55,13 +55,13 @@
 
           <dl class="facts">
             <dt>Course</dt>
-            <dd>ESM 410 - Climate & Energy Capstone</dd>
+            <dd>GSP/ESM 410W &ndash; Climate &amp; Energy Capstone</dd>
             <dt>Term</dt>
             <dd>Fall 2026</dd>
             <dt>Advisor</dt>
             <dd>Dr. James Graham</dd>
             <dt>Tools</dt>
-            <dd>ArcGIS Pro, Python, SQL...</dd>
+            <dd>ArcGIS Pro, Python (ArcPy, GDAL, NumPy, Matplotlib, Requests)</dd>
           </dl>
 
         </div>
@@ -71,22 +71,17 @@
           <h3>Abstract</h3>
 
           <p>
-            This case study examines existing sediment-related conditions, salmon
-            passage, and river connectivity along the Lower Snake River. GIS and
-            Sentinel-2 imagery are used to map relative turbidity in Lower Granite
-            Reservoir and compare its upper, middle, and lower reaches. Available
-            agency monitoring records provide context for interpreting satellite
-            patterns and describing broader river conditions. The study establishes
-            a baseline for discussing potential dam-removal effects using published
-            research.
+            This case study compares relative turbidity near the four Lower Snake River dams: Lower Granite, Little Goose, Lower Monumental, and Ice Harbor. Sentinel-2 imagery from July 2025 through January 2026 was used to calculate the Normalized Difference Turbidity Index (NDTI) in four sections at each dam. The section just below each dam had the highest mean NDTI at all four sites. NDTI is a relative, uncalibrated index, so these patterns do not measure sediment concentration, deposition, or effects on fish.
           </p>
+
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
 
           <h3>Research Question</h3>
 
           <p>
-            How can sattelite imagery, GIS, and agency monitoring records be combined 
-            to characterize existing turbidity patterns and provide context for almon 
-            passage and river conditions along the Lower Snake River?
+            Does relative NDTI differ consistently among sections near each Lower Snake River dam, and does an upstream-to-downstream pattern occur across the four dam study areas on shared observation dates?
           </p>
 
         </div>
@@ -101,48 +96,81 @@
 
         <h2>Data &amp; Methods</h2>
 
-        <div class="grid">
+        <div class="card">
+
+          <h3>Study Area</h3>
+
+          <p>
+            The Lower Snake River in southeastern Washington is a migration corridor for salmon and steelhead, and fish remain central to Nez Perce (Nimiipuu) food systems and cultural traditions. The study covers a local area around each of its four federal dams.
+          </p>
+          <figure>
+            <a href="images/capstone/figure1.jpg" target="_blank" rel="noopener noreferrer">
+              <img class="figure-img" src="images/capstone/figure1.jpg" width="1493" height="1600" loading="lazy"
+                   alt="Map of the Columbia and Snake River basin showing dams, the four-dam study corridor, and the Nez Perce Reservation">
+            </a>
+            <figcaption><strong>Figure 1.</strong> Columbia&ndash;Snake River Basin and study location.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/capstone/figure2.jpg" target="_blank" rel="noopener noreferrer">
+              <img class="figure-img" src="images/capstone/figure2.jpg" width="1600" height="934" loading="lazy"
+                   alt="Map of the Lower Snake River with study areas at Lower Granite, Little Goose, Lower Monumental and Ice Harbor dams">
+            </a>
+            <figcaption><strong>Figure 2.</strong> Study corridor and the four dam study areas.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/capstone/figure3.jpg" target="_blank" rel="noopener noreferrer">
+              <img class="figure-img" src="images/capstone/figure3.jpg" width="1600" height="1066" loading="lazy"
+                   alt="Map of Chinook, Coho and Sockeye salmon distributions connected by the mainstem corridor">
+            </a>
+            <figcaption><strong>Figure 3.</strong> Mapped salmon distribution from StreamNet. Lines show documented fish use, not abundance or passage success.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/capstone/figure4.jpg" target="_blank" rel="noopener noreferrer">
+              <img class="figure-img" src="images/capstone/figure4.jpg" width="1520" height="1600" loading="lazy"
+                   alt="Aerial images of the four Lower Snake River dams">
+            </a>
+            <figcaption><strong>Figure 4.</strong> The four dams in National Agriculture Imagery Program (NAIP) aerial imagery, shown for site context.</figcaption>
+          </figure>
+
+        </div>
+
+        <div class="grid" style="margin-top: 1.5rem;">
 
           <div class="card">
             <h3>Data Sources</h3>
-            <ul class="plain">
-              <li>
-                Copernicus Sentinel-2 imagery: multispectral bands used to calculate
-                water and relative turbidity indices.
-              </li>
-              <li>
-                USGS monitoring records: available turbidity, sediment, and streamflow
-                observations used to support interpretation.
-              </li>
-              <li>
-                USACE and other agency records: salmon passage, dam locations,
-                and river-condition information.
-              </li>
-              <li>
-                USGS elevation data and supporting GIS layers: terrain, basin boundaries,
-                and river features used for study-area mapping.
-              </li>
-            </ul>
+          <ul class="plain">
+            <li>Sentinel-2 Level-2A imagery: green and red bands and the Scene Classification Layer</li>
+            <li>Elevation, basin, river, and dam-location layers for the locator maps</li>
+            <li>StreamNet salmon distribution layers</li>
+            <li>NAIP aerial imagery for site context</li>
+            <li>USGS station 13343590 turbidity records, for an exploratory comparison only</li>
+          </ul>
           </div>
 
           <div class="card">
             <h3>Workflow</h3>
-            <ol>
-              <li>[Data collection and cleaning]</li>
-              <li>[Processing / analysis step]</li>
-              <li>[Modeling or classification]</li>
-              <li>[Validation and mapping]</li>
-            </ol>
+          <ol>
+            <li>Build fixed water masks on a 10 m grid and split each dam area into Upper, Dam Upper, Dam Lower, and Lower sections</li>
+            <li>Retrieve imagery with Python and screen out clouds, shadows, snow, and invalid pixels</li>
+            <li>Calculate NDTI = (B04 &minus; B03) / (B04 + B03)</li>
+            <li>Keep section observations with at least 80% valid water coverage</li>
+            <li>Compare section medians on matched dates within each dam, and across all four dams on six shared dates</li>
+          </ol>
           </div>
 
         </div>
 
-        <!-- Optional: workflow diagram
-        <figure>
-          <img class="project-image" src="images/capstone-workflow.png" alt="Diagram of the capstone workflow">
-          <figcaption>Figure 1. Analysis workflow.</figcaption>
-        </figure>
-        -->
+        <div class="card" style="margin-top: 1.5rem;">
+
+          <figure>
+            <a href="images/capstone/figure5.png" target="_blank" rel="noopener noreferrer">
+              <img class="figure-img" src="images/capstone/figure5.png" width="1371" height="1600" loading="lazy"
+                   alt="Water masks for the four dams, colored by Upper, Dam Upper, Dam Lower and Lower sections">
+            </a>
+            <figcaption><strong>Figure 5.</strong> Fixed water masks and analysis sections.</figcaption>
+          </figure>
+
+        </div>
 
       </section>
 
@@ -154,42 +182,74 @@
 
         <h2>Results</h2>
 
+        <!-- Interactive map: add your ArcGIS Online web map URL to src, then remove these comment markers.
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <h3>Interactive Map</h3>
+          <div class="map-container">
+            <iframe src="YOUR_ARCGIS_WEB_MAP_EMBED_URL" title="Interactive map of capstone results" loading="lazy"></iframe>
+          </div>
+        </div>
+        -->
+
         <div class="card">
 
-          <h3>Interactive Map</h3>
+          <h3>Key Findings</h3>
 
-          <p>
-            [One sentence on what the map shows and how to use it.]
-          </p>
-
-          <!-- Replace the placeholder with your map embed:
-          <div class="map-container">
-            <iframe
-              src="maps/capstone-map.html"
-              title="Interactive map of capstone results"
-              loading="lazy"></iframe>
+          <ul class="plain">
+            <li>Mean NDTI was highest in the Dam Lower section at all four dams, from &minus;0.204 at Lower Granite to &minus;0.317 at Ice Harbor.</li>
+            <li>At every dam, NDTI then dropped in the farther downstream Lower section, by about 0.058 to 0.099.</li>
+            <li>On six shared dates, mean NDTI decreased overall from Lower Granite to Ice Harbor, although Little Goose was higher than Lower Granite.</li>
+            <li>Ice Harbor had the lowest mean NDTI in each of the four sections.</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <caption><strong>Table 1.</strong> Mean of section median NDTI across dates matched within each dam. Higher (less negative) values indicate higher relative turbidity.</caption>
+              <thead>
+                <tr><th scope="col">Dam</th><th scope="col">Dates</th><th scope="col">Upper</th><th scope="col">Dam Upper</th><th scope="col">Dam Lower</th><th scope="col">Lower</th></tr>
+              </thead>
+              <tbody>
+              <tr><th scope="row">Lower Granite</th><td>24</td><td>&minus;0.274</td><td>&minus;0.275</td><td><strong>&minus;0.204</strong></td><td>&minus;0.295</td></tr>
+              <tr><th scope="row">Little Goose</th><td>26</td><td>&minus;0.342</td><td>&minus;0.322</td><td><strong>&minus;0.252</strong></td><td>&minus;0.311</td></tr>
+              <tr><th scope="row">Lower Monumental</th><td>8</td><td>&minus;0.294</td><td>&minus;0.314</td><td><strong>&minus;0.230</strong></td><td>&minus;0.329</td></tr>
+              <tr><th scope="row">Ice Harbor</th><td>13</td><td>&minus;0.366</td><td>&minus;0.410</td><td><strong>&minus;0.317</strong></td><td>&minus;0.375</td></tr>
+              </tbody>
+            </table>
           </div>
-          -->
-          <div class="placeholder">Interactive map goes here</div>
 
         </div>
 
         <div class="card" style="margin-top: 1.5rem;">
 
-          <h3>Key Findings</h3>
+          <h3>Maps and Figures</h3>
 
-          <ul class="plain">
-            <li>[Finding 1, with a number if you have one]</li>
-            <li>[Finding 2]</li>
-            <li>[Finding 3]</li>
-          </ul>
-
-          <!-- Static figures:
           <figure>
-            <img class="project-image" src="images/capstone-figure1.png" alt="Describe the figure">
-            <figcaption>Figure 2. [Caption.]</figcaption>
+            <a href="images/capstone/figure6.png" target="_blank" rel="noopener noreferrer">
+              <img class="figure-img" src="images/capstone/figure6.png" width="1555" height="1600" loading="lazy"
+                   alt="Mean NDTI maps for the four dam study areas">
+            </a>
+            <figcaption><strong>Figure 6.</strong> Mean NDTI at each dam, July 2025&ndash;January 2026, on a common color scale.</figcaption>
           </figure>
-          -->
+          <figure>
+            <a href="images/capstone/figure7.png" target="_blank" rel="noopener noreferrer">
+              <img class="figure-img" src="images/capstone/figure7.png" width="1600" height="1200" loading="lazy"
+                   alt="Line charts of NDTI by section at each dam, each peaking at Dam Lower">
+            </a>
+            <figcaption><strong>Figure 7.</strong> Matched-date comparison of sections within each dam. The bold line is the mean and the band is the interquartile range.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/capstone/figure8.png" target="_blank" rel="noopener noreferrer">
+              <img class="figure-img" src="images/capstone/figure8.png" width="1600" height="1423" loading="lazy"
+                   alt="Scatter plots of median NDTI through time at each dam">
+            </a>
+            <figcaption><strong>Figure 8.</strong> Median NDTI through time. Usable dates are uneven, especially from November on.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/capstone/figure9.png" target="_blank" rel="noopener noreferrer">
+              <img class="figure-img" src="images/capstone/figure9.png" width="1600" height="889" loading="lazy"
+                   alt="Line chart of mean NDTI across the four dams on six shared dates">
+            </a>
+            <figcaption><strong>Figure 9.</strong> Four-dam comparison on six shared dates. The fitted line is descriptive because the dams are not equally spaced.</figcaption>
+          </figure>
 
         </div>
 
@@ -217,8 +277,8 @@
             Presentation (PDF)
           </a>
 
-          <a class="btn btn-outline" href="https://github.com/juliannelson747-beep" target="_blank" rel="noopener noreferrer">
-            Code &amp; Data on GitHub
+          <a class="btn btn-outline" href="https://github.com/juliannelson747-beep/Lower_Snake_Capstone" target="_blank" rel="noopener noreferrer">
+            Code on GitHub
           </a>
 
         </div>
@@ -235,10 +295,27 @@
 
         <div class="card">
 
-          <p>
-            [What worked, what you would do differently, limitations of the
-            analysis, and where you would take it next.]
-          </p>
+          <h3>Limitations</h3>
+
+          <ul class="plain">
+            <li>NDTI is not calibrated to field turbidity or sediment concentration. Water depth, algae, surface turbulence, glint, and atmospheric effects can also change the signal.</li>
+            <li>Clouds and quality screening left uneven coverage. Lower Monumental had 8 matched dates and Little Goose had 26.</li>
+            <li>The four-dam comparison rests on only six dates and does not establish a seasonal trend.</li>
+            <li>The overlap with USGS monitoring at Lower Granite was too limited to calibrate NDTI.</li>
+          </ul>
+
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+
+          <h3>Next Steps</h3>
+
+          <ul class="plain">
+            <li>Add usable observations across more seasons.</li>
+            <li>Pair satellite dates with field turbidity, sediment, and discharge measurements.</li>
+            <li>Test how shoreline masking, surface disturbance, and algae affect results.</li>
+            <li>Coordinate with Nez Perce Tribe fisheries and water-resource programs on monitoring priorities.</li>
+          </ul>
 
         </div>
 

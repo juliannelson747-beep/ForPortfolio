@@ -284,6 +284,44 @@ figcaption {
 }
 
 
+.figure-img {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  text-align: left;
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+}
+
+th,
+td {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  text-align: right;
+}
+
+th:first-child {
+  text-align: left;
+}
+
+
 /* =========================
    Buttons (only real links/actions look like this)
 ========================= */
